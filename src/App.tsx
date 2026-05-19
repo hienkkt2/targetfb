@@ -312,9 +312,9 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
             </div>
 
             {activeTab === 'dashboard' && (
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {/* Main Input Card */}
-              <div className="lg:col-span-2 space-y-6">
+              <div className="space-y-6">
+              {/* Main Content */}
+              <div className="space-y-6">
                 <div id="product-form" className="bg-white p-6 rounded-lg shadow-sm border border-fb-border">
                   <div className="flex items-center gap-2 mb-4 text-gray-700">
                     <Sparkles className="w-5 h-5 text-yellow-500 fill-yellow-500" />
@@ -372,165 +372,167 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
                         </button>
                       </motion.div>
 
-                      {/* Detailed Targeting Card */}
-                      <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-white rounded-lg shadow-sm border border-fb-border overflow-hidden">
-                        <div className="bg-gray-50 px-6 py-3 border-b border-fb-border flex items-center justify-between">
-                          <h3 className="font-bold text-sm text-gray-700">Nhắm mục tiêu chi tiết</h3>
-                          <Info className="w-4 h-4 text-gray-400 cursor-pointer" />
-                        </div>
-                        <div className="p-6 space-y-6">
-                          
-                          <section>
-                            <div className="flex items-center gap-2 mb-3">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                        {/* Column 1: Summary Info */}
+                        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-white p-6 rounded-lg shadow-sm border border-fb-border space-y-6">
+                          <div className="bg-gray-50 rounded-xl p-6 border border-gray-100 shadow-inner">
+                            <div className="relative h-28 mb-6">
+                              <svg viewBox="0 0 100 50" className="w-full h-full">
+                                <path 
+                                  d="M 10 45 A 40 40 0 0 1 90 45" 
+                                  fill="transparent" 
+                                  stroke="#E4E6EB" 
+                                  strokeWidth="6" 
+                                  strokeLinecap="round" 
+                                />
+                                <path 
+                                  d="M 10 45 A 40 40 0 0 1 90 45" 
+                                  fill="transparent" 
+                                  stroke="url(#fb-gradient-result)" 
+                                  strokeWidth="6" 
+                                  strokeLinecap="round"
+                                  strokeDasharray="125"
+                                  strokeDashoffset={125 - (result.audiencePointer * 1.25)}
+                                  className="transition-all duration-1000 ease-out"
+                                />
+                                <defs>
+                                  <linearGradient id="fb-gradient-result" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stopColor="#FACC15" />
+                                    <stop offset="50%" stopColor="#22C55E" />
+                                    <stop offset="100%" stopColor="#FACC15" />
+                                  </linearGradient>
+                                </defs>
+                              </svg>
+                              
+                              <div 
+                                className="absolute top-1/2 left-1/2 -ml-[2px] mt-[12px] transition-transform duration-1000"
+                                style={{ 
+                                  height: '35px', 
+                                  transformOrigin: 'bottom center',
+                                  transform: `translateX(-50%) rotate(${(result.audiencePointer * 1.8) - 130}deg)` 
+                                }}
+                              >
+                                <div className="w-[3px] h-10 bg-gray-800 rounded-full shadow-sm" />
+                              </div>
+
+                              <div className="flex justify-between absolute bottom-0 left-0 right-0 text-[10px] font-bold text-gray-400 px-4">
+                                  <span>HẸP</span>
+                                  <span className="text-gray-500 uppercase tracking-tighter">CÂN BẰNG</span>
+                                  <span>RỘNG</span>
+                              </div>
+                            </div>
+
+                            <div className="space-y-1 bg-white p-4 rounded-lg border border-fb-border shadow-sm">
+                                <div className="flex justify-between items-center mb-1">
+                                  <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wide">Quy mô ước tính:</span>
+                                  <HelpCircle className="w-3.5 h-3.5 text-gray-400" />
+                                </div>
+                                <p className="font-bold text-lg text-green-600 leading-none">
+                                  {result.estimatedSize.min.toLocaleString('vi-VN')} - {result.estimatedSize.max.toLocaleString('vi-VN')}
+                                </p>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-4">
+                            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                              <div className="p-2 bg-blue-50 rounded-lg">
+                                <MapPin className="w-4 h-4 text-fb-blue" />
+                              </div>
+                              <div>
+                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Vị trí</p>
+                                <p className="text-[14px] font-semibold text-gray-800">{result.demographics.locations.join(', ')}</p>
+                              </div>
+                            </div>
+                            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                              <div className="p-2 bg-purple-50 rounded-lg">
+                                <Calendar className="w-4 h-4 text-purple-600" />
+                              </div>
+                              <div>
+                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Độ tuổi</p>
+                                <p className="text-[14px] font-semibold text-gray-800">{result.demographics.age.min} - {result.demographics.age.max}</p>
+                              </div>
+                            </div>
+                            <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors">
+                              <div className="p-2 bg-green-50 rounded-lg">
+                                <Users className="w-4 h-4 text-green-600" />
+                              </div>
+                              <div>
+                                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Giới tính</p>
+                                <p className="text-[14px] font-semibold text-gray-800">{result.demographics.genders.join(', ')}</p>
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+
+                        {/* Column 2: Detailed Targeting Card */}
+                        <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-white rounded-lg shadow-sm border border-fb-border overflow-hidden h-full">
+                          <div className="bg-gray-50 px-6 py-4 border-b border-fb-border flex items-center justify-between">
+                            <h3 className="font-bold text-sm text-gray-700">Nhắm mục tiêu chi tiết</h3>
+                            <div className="bg-blue-100 p-1.5 rounded-full">
                               <Target className="w-4 h-4 text-fb-blue" />
-                              <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-600">Sở thích</h4>
                             </div>
-                            <div className="flex flex-wrap gap-2">
-                              {result.detailedTargeting.interests.map((item, idx) => (
-                                <span key={idx} className="bg-blue-50 text-fb-blue px-3 py-1 rounded-full text-xs font-medium border border-blue-100">
-                                  {item}
-                                </span>
-                              ))}
-                            </div>
-                          </section>
+                          </div>
+                          <div className="p-6 space-y-8">
+                            <section>
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="w-1.5 h-1.5 rounded-full bg-fb-blue" />
+                                <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-500">Sở thích</h4>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {result.detailedTargeting.interests.map((item, idx) => (
+                                  <span key={idx} className="bg-blue-50 text-fb-blue px-3 py-1.5 rounded-md text-xs font-semibold border border-blue-100 hover:bg-blue-100 transition-colors cursor-default">
+                                    {item}
+                                  </span>
+                                ))}
+                              </div>
+                            </section>
 
-                          <div className="h-[1px] bg-gray-100" />
+                            <section>
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="w-1.5 h-1.5 rounded-full bg-green-600" />
+                                <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-500">Hành vi</h4>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {result.detailedTargeting.behaviors.map((item, idx) => (
+                                  <span key={idx} className="bg-green-50 text-green-700 px-3 py-1.5 rounded-md text-xs font-semibold border border-green-100 hover:bg-green-100 transition-colors cursor-default">
+                                    {item}
+                                  </span>
+                                ))}
+                              </div>
+                            </section>
 
-                          <section>
-                            <div className="flex items-center gap-2 mb-3">
-                              <MousePointer2 className="w-4 h-4 text-green-600" />
-                              <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-600">Hành vi</h4>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                              {result.detailedTargeting.behaviors.map((item, idx) => (
-                                <span key={idx} className="bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-medium border border-green-100">
-                                  {item}
-                                </span>
-                              ))}
-                            </div>
-                          </section>
-
-                          <div className="h-[1px] bg-gray-100" />
-
-                          <section>
-                            <div className="flex items-center gap-2 mb-3">
-                              <Users className="w-4 h-4 text-purple-600" />
-                              <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-600">Nhân khẩu học</h4>
-                            </div>
-                            <div className="flex flex-wrap gap-2">
-                              {result.detailedTargeting.demographics.map((item, idx) => (
-                                <span key={idx} className="bg-purple-50 text-purple-700 px-3 py-1 rounded-full text-xs font-medium border border-purple-100">
-                                  {item}
-                                </span>
-                              ))}
-                            </div>
-                          </section>
-                        </div>
-                      </motion.div>
+                            <section>
+                              <div className="flex items-center gap-2 mb-4">
+                                <div className="w-1.5 h-1.5 rounded-full bg-purple-600" />
+                                <h4 className="text-[13px] font-bold uppercase tracking-tight text-gray-500">Nhân khẩu học</h4>
+                              </div>
+                              <div className="flex flex-wrap gap-2">
+                                {result.detailedTargeting.demographics.map((item, idx) => (
+                                  <span key={idx} className="bg-purple-50 text-purple-700 px-3 py-1.5 rounded-md text-xs font-semibold border border-purple-100 hover:bg-purple-100 transition-colors cursor-default">
+                                    {item}
+                                  </span>
+                                ))}
+                              </div>
+                            </section>
+                          </div>
+                        </motion.div>
+                      </div>
 
                       {/* Content Idea Card */}
                       <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-white p-6 rounded-lg shadow-sm border border-fb-border">
                         <div className="flex items-center gap-2 mb-4">
-                          <Megaphone className="w-5 h-5 text-red-500" />
+                          <div className="p-2 bg-red-50 rounded-lg">
+                            <Megaphone className="w-5 h-5 text-red-500" />
+                          </div>
                           <h3 className="font-bold text-[15px]">Gợi ý mẫu quảng cáo</h3>
                         </div>
-                        <p className="text-sm text-gray-700 leading-relaxed italic border-l-4 border-fb-blue pl-4 bg-gray-50 py-3 pr-3">
+                        <p className="text-[15px] text-gray-700 leading-relaxed italic border-l-4 border-fb-blue pl-6 py-4 bg-blue-50/50 rounded-r-lg pr-4 shadow-inner">
                           "{result.adContentBrief}"
                         </p>
                       </motion.div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </div>
-
-              {/* Sidebar Info - Like audience estimation in Ads Manager */}
-              <div className="space-y-6">
-                <div className="bg-white p-5 rounded-lg shadow-sm border border-fb-border sticky top-24">
-                    <div className="bg-gray-50 rounded p-4 mb-6 border border-gray-100">
-                    <div className="relative h-28 mb-4">
-                      <svg viewBox="0 0 100 50" className="w-full h-full">
-                        <path 
-                          d="M 10 45 A 40 40 0 0 1 90 45" 
-                          fill="transparent" 
-                          stroke="#E4E6EB" 
-                          strokeWidth="6" 
-                          strokeLinecap="round" 
-                        />
-                        <path 
-                          d="M 10 45 A 40 40 0 0 1 90 45" 
-                          fill="transparent" 
-                          stroke="url(#fb-gradient)" 
-                          strokeWidth="6" 
-                          strokeLinecap="round"
-                          strokeDasharray="125"
-                          strokeDashoffset={result ? 125 - (result.audiencePointer * 1.25) : 125}
-                          className="transition-all duration-1000 ease-out"
-                        />
-                        <defs>
-                          <linearGradient id="fb-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                            <stop offset="0%" stopColor="#FACC15" />
-                            <stop offset="50%" stopColor="#22C55E" />
-                            <stop offset="100%" stopColor="#FACC15" />
-                          </linearGradient>
-                        </defs>
-                      </svg>
-                      
-                      {/* Meter Pointer */}
-                      <div 
-                        className="absolute top-1/2 left-1/2 -ml-[2px] mt-[12px] transition-transform duration-1000"
-                        style={{ 
-                          height: '35px', 
-                          transformOrigin: 'bottom center',
-                          transform: `translateX(-50%) rotate(${result ? (result.audiencePointer * 1.8) - 130 : -90}deg)` 
-                        }}
-                      >
-                        <div className="w-[3px] h-10 bg-gray-800 rounded-full" />
-                      </div>
-
-                      <div className="flex justify-between absolute bottom-0 left-0 right-0 text-[10px] font-bold text-gray-400 px-2">
-                          <span>HẸP</span>
-                          <span className="text-gray-500">CÂN BẰNG</span>
-                          <span>RỘNG</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1 bg-white p-3 rounded border border-fb-border">
-                        <div className="flex justify-between items-center">
-                          <span className="text-xs font-semibold text-gray-500 uppercase">Quy mô ước tính:</span>
-                          <HelpCircle className="w-3.5 h-3.5 text-gray-400" />
-                        </div>
-                        <p className="font-bold text-sm text-green-600">
-                          {result ? `${result.estimatedSize.min.toLocaleString('vi-VN')} - ${result.estimatedSize.max.toLocaleString('vi-VN')}` : '---'}
-                        </p>
-                    </div>
-
-                    <div className="h-[1px] bg-gray-100" />
-
-                    <div className="space-y-3">
-                      <div className="flex items-start gap-3">
-                        <MapPin className="w-4 h-4 text-gray-400 mt-0.5" />
-                        <div>
-                          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Vị trí</p>
-                          <p className="text-[13px] text-gray-800">{result ? result.demographics.locations.join(', ') : 'Chưa nhập'}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <Calendar className="w-4 h-4 text-gray-400 mt-0.5" />
-                        <div>
-                          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Độ tuổi</p>
-                          <p className="text-[13px] text-gray-800">{result ? `${result.demographics.age.min} - ${result.demographics.age.max}` : 'Chưa nhập'}</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-3">
-                        <Users className="w-4 h-4 text-gray-400 mt-0.5" />
-                        <div>
-                          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Giới tính</p>
-                          <p className="text-[13px] text-gray-800">{result ? result.demographics.genders.join(', ') : 'Chưa nhập'}</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
             )}
