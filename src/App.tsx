@@ -375,6 +375,11 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                         {/* Column 1: Summary Info */}
                         <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }} className="bg-white p-6 rounded-lg shadow-sm border border-fb-border space-y-6">
+                          <div className="border-b border-gray-100 pb-4 mb-2">
+                             <p className="text-[10px] font-bold text-fb-blue uppercase tracking-widest mb-1">Kết quả phân tích cho:</p>
+                             <h2 className="text-xl font-bold text-gray-800 leading-tight">{productName}</h2>
+                          </div>
+
                           <div className="bg-gray-50 rounded-xl p-6 border border-gray-100 shadow-inner">
                             <div className="relative h-28 mb-6">
                               <svg viewBox="0 0 100 50" className="w-full h-full">
