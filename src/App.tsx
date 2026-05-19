@@ -281,10 +281,15 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
         {/* Content Area */}
         <div className="flex-1 flex flex-col overflow-y-auto bg-[#F0F2F5] p-6">
           <div className="max-w-5xl mx-auto w-full">
-            
             <div className="mb-6 flex items-center justify-between">
-              <div>
-                {/* Title hidden as requested */}
+              <div className="flex items-center gap-2">
+                <div className="bg-fb-blue p-2 rounded-lg shadow-sm">
+                  <Facebook className="text-white w-6 h-6" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-fb-blue font-bold text-lg leading-none">AdsToolkit</span>
+                  <span className="text-[10px] text-gray-400 font-medium tracking-widest uppercase">Target Optimizer</span>
+                </div>
               </div>
               <div className="flex bg-white rounded-lg p-1 border border-fb-border shadow-sm">
                 <button 
@@ -533,32 +538,32 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
                     <Network className="w-4 h-4 text-fb-blue" />
                     Sơ đồ tư duy đối tượng mục tiêu
                   </h3>
-                  <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="relative">
                        {showApiInput && (
                          <motion.div 
                            initial={{ width: 0, opacity: 0 }}
                            animate={{ width: 'auto', opacity: 1 }}
-                           className="flex items-center bg-white border border-fb-border rounded shadow-sm overflow-hidden"
+                           className="flex items-center bg-white border border-fb-border rounded-md shadow-sm overflow-hidden absolute right-full mr-2"
                          >
                             <input 
                               type="password"
                               value={userApiKey}
                               onChange={(e) => setUserApiKey(e.target.value)}
-                              placeholder="Cấu hình hệ thống..."
-                              className="text-[10px] w-32 px-2 py-1 outline-none border-none bg-transparent font-medium"
+                              placeholder="Key..."
+                              className="text-[10px] w-24 px-2 py-1 outline-none border-none bg-transparent font-medium"
                             />
                          </motion.div>
                        )}
                        <button 
                          onClick={() => setShowApiInput(!showApiInput)}
-                         className={`p-1.5 rounded border transition-all ${userApiKey ? 'bg-green-50 text-green-600 border-green-100' : 'bg-white text-gray-400 border-fb-border'}`}
-                         title="Cấu hình nâng cao"
+                         className={`p-1.5 rounded-full transition-all ${userApiKey ? 'text-green-500 bg-green-50' : 'text-gray-300 hover:text-gray-400'}`}
+                         title="Cấu hình"
                        >
                          <Settings className={`w-3 h-3 ${userApiKey ? 'animate-pulse' : ''}`} />
                        </button>
                     </div>
-                    {!result && <span className="text-xs text-gray-400">Hãy nhập sản phẩm để tạo sơ đồ</span>}
+                    {!result && <span className="text-xs text-gray-400">Nhập thông tin sản phẩm</span>}
                   </div>
                 </div>
                 <div className="flex-1 relative">

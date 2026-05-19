@@ -130,4 +130,5 @@ async function startServer() {
   });
 }
 
-startServer();
+const serverApp = startServer();
+export default serverApp;
