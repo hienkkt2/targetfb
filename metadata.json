@@ -1,0 +1,8 @@
+{
+  "name": "Facebook Ad Targeting AI",
+  "description": "Ứng dụng gợi ý target quảng cáo Facebook thông minh dựa trên sản phẩm của bạn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
