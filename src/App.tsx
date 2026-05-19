@@ -237,11 +237,15 @@ HÀNH VI: ${result.detailedTargeting.behaviors.join(', ')}
         body: JSON.stringify({ productName }),
       });
 
-      if (!response.ok) throw new Error('Có lỗi xảy ra khi tạo target.');
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.error || 'Có lỗi xảy ra khi gọi Google Gemini API. Vui lòng kiểm tra lại Key.');
+      }
       const data = await response.json();
       setResult(data);
     } catch (err: any) {
-      setError(err.message);
+      setError(err.message || 'Có lỗi xảy ra khi tạo target.');
+      console.error(err);
     } finally {
       setLoading(false);
     }

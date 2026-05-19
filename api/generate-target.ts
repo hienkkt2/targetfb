@@ -1,12 +1,10 @@
-import express from "express";
-import { GoogleGenAI } from "@google/genai";
-import { Type } from "@google/genai";
+import { GoogleGenAI, Type } from "@google/genai";
 
-const app = express();
-app.use(express.json());
+export default async function handler(req: any, res: any) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
-// API route for generating targeting
-app.post("/api/generate-target", async (req, res) => {
   try {
     const { productName } = req.body;
     const userApiKey = req.headers['x-api-key'] as string;
@@ -18,29 +16,63 @@ app.post("/api/generate-target", async (req, res) => {
     const apiKey = userApiKey || process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
-      return res.status(401).json({ error: "GEMINI_API_KEY is missing." });
+      return res.status(401).json({ error: "GEMINI_API_KEY is missing. Please provide it in settings or the UI." });
     }
 
-    const genAI = new GoogleGenAI(apiKey);
-    const model = genAI.getGenerativeModel({
-      model: "gemini-1.5-flash", // Dùng model ổn định nhất cho Vercel
+    const ai = new GoogleGenAI({
+      apiKey: apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        }
+      }
     });
 
-    const prompt = `Bạn là một chuyên gia chạy quảng cáo Facebook Ads. Hãy tạo chiến dịch nhắm mục tiêu cho: "${productName}". 
-    Yêu cầu: Sở thích (10-15), Hành vi, Nhân khẩu học, Quy mô ước tính, Audience Pointer (0-100), Gợi ý nội dung. 
-    Trả về định dạng JSON tiếng Việt.`;
+    const prompt = `Bạn là một chuyên gia chạy quảng cáo Facebook Ads (Ads Manager) dày dạn kinh nghiệm. 
+      Hãy tạo một chiến dịch nhắm mục tiêu (Targeting) cực kỳ CHI TIẾT và CHÍNH XÁC cho sản phẩm: "${productName}".
+      
+      YÊU CẦU BẮT BUỘC:
+      1. **Sở thích (Interests)**: Liệt kê ít nhất 10-15 sở thích cụ thể.
+      2. **Hành vi (Behaviors)**: Tập trung vào hành vi người dùng, thiết bị.
+      3. **Nhân khẩu học (Demographics)**: Tập trung vào học vấn, hôn nhân, công việc.
+      4. **Quy mô đối tượng (estimatedSize)**: Con số ước tính tại Việt Nam (VD: "5M - 10M", "1.2M - 2M").
+      5. **Audience Pointer**: 0-100 (0 là hẹp, 100 là rộng).
+      6. **Gợi ý nội dung**: Một câu mô tả hấp dẫn.
+      7. **Ngôn ngữ**: TIẾNG VIỆT. Giới tính: "Nam", "Nữ", hoặc "Tất cả".
 
-    const result = await model.generateContent({
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-      generationConfig: {
+      Mọi thông tin phản hồi phải bằng TIẾNG VIỆT và tuân thủ đúng định dạng JSON đã yêu cầu.`;
+
+    const response = await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: prompt,
+      config: {
         responseMimeType: "application/json",
         responseSchema: {
           type: Type.OBJECT,
           properties: {
-            estimatedSize: { type: Type.STRING },
-            gender: { type: Type.STRING },
-            ageRange: { type: Type.STRING },
-            locations: { type: Type.ARRAY, items: { type: Type.STRING } },
+            audienceName: { type: Type.STRING },
+            estimatedSize: {
+              type: Type.OBJECT,
+              properties: {
+                min: { type: Type.NUMBER },
+                max: { type: Type.NUMBER },
+                label: { type: Type.STRING }
+              }
+            },
+            demographics: {
+              type: Type.OBJECT,
+              properties: {
+                age: {
+                  type: Type.OBJECT,
+                  properties: {
+                    min: { type: Type.NUMBER },
+                    max: { type: Type.NUMBER }
+                  }
+                },
+                genders: { type: Type.ARRAY, items: { type: Type.STRING } },
+                locations: { type: Type.ARRAY, items: { type: Type.STRING } }
+              }
+            },
             detailedTargeting: {
               type: Type.OBJECT,
               properties: {
@@ -56,10 +88,14 @@ app.post("/api/generate-target", async (req, res) => {
       }
     });
 
-    res.json(JSON.parse(result.response.text()));
+    const text = response.text;
+    if (!text) {
+      throw new Error("No response text from Gemini");
+    }
+    const result = JSON.parse(text);
+    return res.status(200).json(result);
   } catch (error: any) {
-    res.status(500).json({ error: error.message });
+    console.error("Error generating targeting:", error);
+    return res.status(500).json({ error: error.message || "Failed to generate targeting information." });
   }
-});
-
-export default app;
+}
